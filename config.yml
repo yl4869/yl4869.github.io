@@ -77,20 +77,8 @@ params:
     - name: rss
       url: "https://yl4869.github.io/index.xml"
 
-  # giscus 评论区（基于 GitHub Discussions，无需后端）
-  # 唯一需要手动做的：仓库 Settings → Features → 开启 Discussions，新建 Announcements 类别，
-  # 然后访问 https://giscus.app 填入仓库名，复制 data-category-id 替换下面的 DIC_... 占位符。
-  giscus:
-    repo: "yl4869/yl4869.github.io"
-    repoId: "R_kgDOGfZYhw"
-    category: "Announcements"
-    categoryId: "DIC_在giscus.app获取你的分类ID" # TODO: 开启 Discussions 后替换
-    mapping: "pathname"
-    reactionsEnabled: "1"
-    emitMetadata: "0"
-    inputPosition: "top"
-    theme: "preferred_color_scheme"
-    lang: "zh-CN"
+  # giscus 评论区方案已弃用（需要安装 GitHub App，无法实现）
+  # 待定：Waline / Twikoo / Cusdis，选定后在此接入
 
   cover:
     hidden: true # hide everywhere but not in structured data
