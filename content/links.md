@@ -3,6 +3,7 @@ title: "友情链接"
 showToc: false
 disableShare: true
 searchHidden: true
+comments: false
 ---
 {{<friend name="Hoar" 
     url="https://blog.allwens.work/" 

@@ -11,7 +11,7 @@ run:
 	make build && make commit && make deploy
 
 deploy: public
-	@echo "====> deploying to github"
+	@echo "====> deploying to github (本地手动部署；日常发布由 GitHub Actions 自动处理)"
 	-mkdir /tmp/blog
 	git worktree prune
 	-git worktree add /tmp/blog deploy

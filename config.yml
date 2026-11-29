@@ -1,16 +1,14 @@
-baseURL: "http://yl4869.github.io/"
+baseURL: "https://yl4869.github.io/"
 title: FunForever
-languageCode: zh-cn
+locale: zh-cn
 theme: PaperMod
 
 enableRobotsTXT: true
-endbleEmoji: true
+enableEmoji: true
 buildDrafts: false
 buildFuture: false
 buildExpired: false
 
-# googleAnalytics: UA-123-45
-#
 pagination:
   pagerSize: 5
 
@@ -20,7 +18,7 @@ minify:
 
 params:
   env: production # to enable google analytics, opengraph, twitter-cards and schema.
-  title: HomeSite
+  title: FunForever
   description: "欲将心事付瑶琴。知音少，弦断有谁听？"
   keywords: [Blog, Portfolio, PaperMod]
   author: yunlang
@@ -37,7 +35,7 @@ params:
   ShowCodeCopyButtons: true
   disableSpecial1stPost: false
   disableScrollToTop: false
-  comments: false
+  comments: true
   hidemeta: false
   hideSummary: false
   showtoc: true
@@ -68,12 +66,6 @@ params:
         url: posts
       - name: 标签
         url: tags
-  # home-info mode
-  homeInfoParams:
-    author: yunlang
-    enabled: true
-    Title: "Hi there yunlang's blog"
-    Content: "欲将心事付瑶琴。知音少，弦断有谁听？"
 
   socialIcons:
     - name: twitter
@@ -83,15 +75,22 @@ params:
     - name: github
       url: "https://github.com/yl4869"
     - name: rss
-      url: "http://yl4869.github.io/index.xml"
+      url: "https://yl4869.github.io/index.xml"
 
-  analytics:
-    google:
-      SiteVerificationTag: "XYZabc"
-    bing:
-      SiteVerificationTag: "XYZabc"
-    yandex:
-      SiteVerificationTag: "XYZabc"
+  # giscus 评论区（基于 GitHub Discussions，无需后端）
+  # 唯一需要手动做的：仓库 Settings → Features → 开启 Discussions，新建 Announcements 类别，
+  # 然后访问 https://giscus.app 填入仓库名，复制 data-category-id 替换下面的 DIC_... 占位符。
+  giscus:
+    repo: "yl4869/yl4869.github.io"
+    repoId: "R_kgDOGfZYhw"
+    category: "Announcements"
+    categoryId: "DIC_在giscus.app获取你的分类ID" # TODO: 开启 Discussions 后替换
+    mapping: "pathname"
+    reactionsEnabled: "1"
+    emitMetadata: "0"
+    inputPosition: "top"
+    theme: "preferred_color_scheme"
+    lang: "zh-CN"
 
   cover:
     hidden: true # hide everywhere but not in structured data
