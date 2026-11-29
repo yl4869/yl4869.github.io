@@ -1,0 +1,21 @@
+{{- /* Twikoo 评论区（覆盖主题的 stub）。后端由 Netlify/Cloudflare 等承载 Twikoo 云函数 */ -}}
+{{- $envId := .Site.Params.twikoo.envId | default "" -}}
+{{- if ne $envId "" }}
+<div id="tcomment"></div>
+<script
+  src="https://registry.npmmirror.com/twikoo/2.0.18/files/dist/twikoo.min.js"
+  integrity="sha384-2NqrltO/gCeaAaFAgEUOrc6A29o1v5copQ0gRwsUsmBSWpZLbEapD/NMMGqDNNkN"
+  crossorigin="anonymous"
+></script>
+<script>
+  twikoo.init({
+    envId: {{ $envId | jsonify }},
+    el: '#tcomment',
+    path: location.pathname,
+    lang: 'zh-CN'
+  });
+</script>
+<style>
+  #tcomment { margin: 1.5rem 0; }
+</style>
+{{- end }}

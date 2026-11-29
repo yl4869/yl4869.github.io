@@ -77,8 +77,10 @@ params:
     - name: rss
       url: "https://yl4869.github.io/index.xml"
 
-  # giscus 评论区方案已弃用（需要安装 GitHub App，无法实现）
-  # 待定：Waline / Twikoo / Cusdis，选定后在此接入
+  # Twikoo 评论区（后端部署在 Netlify/Cloudflare 等，无需 GitHub 授权）
+  # 部署完成后把地址填入 envId，Netlify 形如 https://xxx.netlify.app/.netlify/functions/twikoo
+  twikoo:
+    envId: "" # TODO: 部署 Twikoo 后端后填入评论服务地址
 
   cover:
     hidden: true # hide everywhere but not in structured data
