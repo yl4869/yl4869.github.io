@@ -80,7 +80,7 @@ params:
   # Twikoo 评论区（后端部署在 Netlify/Cloudflare 等，无需 GitHub 授权）
   # 部署完成后把地址填入 envId，Netlify 形如 https://xxx.netlify.app/.netlify/functions/twikoo
   twikoo:
-    envId: "" # TODO: 部署 Twikoo 后端后填入评论服务地址
+    envId: "https://yunlang-comments.netlify.app/.netlify/functions/twikoo"
 
   cover:
     hidden: true # hide everywhere but not in structured data
