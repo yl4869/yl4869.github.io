@@ -1,33 +1,25 @@
-.PHONY: deploy
-.PHONY: clean
-.PHONY: build
-.PHONY: commit
+# 日常发文章：make run MESSAGE="标题"
+# 说明：CI（GitHub Actions）会在推送到 main 后自动构建并部署到 Pages，
+#       本地不再需要手动 deploy 到 deploy 分支。
+.PHONY: run clean build commit
+
+# 提交信息，可用 make run MESSAGE="..." 覆盖
+MESSAGE ?= 更新博客 $(shell date '+%Y-%m-%d %H:%M')
 COMMIT=deployed on $(shell date) by ${USER}: ${MESSAGE}
 
-clean: 
+run: build commit
+	@echo "====> 已推送 main，GitHub Actions 将自动部署到 Pages"
+
+clean:
 	rm -rf public
-
-run: 
-	make build && make commit && make deploy
-
-deploy: public
-	@echo "====> deploying to github (本地手动部署；日常发布由 GitHub Actions 自动处理)"
-	-mkdir /tmp/blog
-	git worktree prune
-	-git worktree add /tmp/blog deploy
-	rm -rf /tmp/blog/*
-	cp -rp public/* /tmp/blog/
-	cd /tmp/blog && \
-	git add -A && \
-	git commit -m "$(COMMIT)" && \
-	git push -f origin deploy
-	cd -
 
 build:
 	hugo
 
 commit:
 	git add -A
-	git commit -m "$(COMMIT)" && \
-	git push origin main
-
+	@if git diff --cached --quiet; then \
+		echo "没有改动，无需提交"; \
+	else \
+		git commit -m "$(COMMIT)" && git push origin main; \
+	fi
