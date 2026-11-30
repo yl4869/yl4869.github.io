@@ -1,0 +1,97 @@
+<?xml version="1.0" encoding="utf-8" standalone="yes"?>
+<rss version="2.0" xmlns:atom="http://www.w3.org/2005/Atom" xmlns:content="http://purl.org/rss/1.0/modules/content/">
+  <channel>
+    <title>FunForever</title>
+    <link>https://yl4869.github.io/</link>
+    <description>Recent content on FunForever</description>
+    <generator>Hugo</generator>
+    <language>zh-cn</language>
+    <lastBuildDate>Mon, 30 Nov 2026 10:15:11 +0800</lastBuildDate>
+    <atom:link href="https://yl4869.github.io/index.xml" rel="self" type="application/rss+xml" />
+    <item>
+      <title>地瓜X5开发板无法在 U-boot 下使用 USB3.0 烧录问题解决</title>
+      <link>https://yl4869.github.io/posts/2026/fix_x5_uboot_usb3/</link>
+      <pubDate>Mon, 30 Nov 2026 10:15:11 +0800</pubDate>
+      <guid>https://yl4869.github.io/posts/2026/fix_x5_uboot_usb3/</guid>
+      <description>&lt;p&gt;在 Windows 上通过 RDK X5 的 U-Boot UMS 试图烧录 emmc 时，出现 USB3.0 不识别的问题，原始固件会报错“配置描述符”无效，补齐描述符后，Windows 可以成功识别磁盘，随后在写盘时掉线，U-Boot 自动退出 UMS。&lt;/p&gt;
+&lt;p&gt;官方默认是通过 USB2.0 连接，，但是我们是自研 X5 module 载板，只暴露了 USB3.0 接口做烧录使用，同时在故障检测时发现该问题可以被修复，因此写下这篇文章做记录，万一有一样需要的朋友可以解决，同时也正在将修复尝试提交给地瓜机器人上游。&lt;/p&gt;
+&lt;h2 id=&#34;故障原因&#34;&gt;故障原因&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;
+&lt;p&gt;枚举失败：地瓜 X5 U-Boot 原始 UMS 功能缺少 SuperSpeed 描述符，设备在 SuperSpeed 下报告 &lt;code&gt;bNumConfigurations=0&lt;/code&gt;。补齐后，Windows 能选中配置 &lt;code&gt;1&lt;/code&gt;，配置描述符总长为 44 字节。&lt;/p&gt;
+&lt;/li&gt;
+&lt;li&gt;
+&lt;p&gt;读盘掉线：Windows 的 &lt;code&gt;READ(10)&lt;/code&gt; 从 LBA 7 读取 4 个 512 字节扇区，预期收到 2048 字节。旧版 U-Boot 按 4 KiB 边界将它拆成 512 和 1536 字节。SuperSpeed Bulk IN 端点的最大包长为 1024 字节，首段 512 字节形成短包，主机提前结束这次数据传输。&lt;/p&gt;
+&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;修复补丁&#34;&gt;修复补丁&lt;/h2&gt;
+&lt;p&gt;以 RDK X5 的 U-Boot 源码提交 c9e59ff5 为基线，应用附件 &lt;code&gt;xt-ums.patch&lt;/code&gt;，补丁包含三处修改：&lt;/p&gt;</description>
+    </item>
+    <item>
+      <title>友情链接</title>
+      <link>https://yl4869.github.io/links/</link>
+      <pubDate>Mon, 01 Jan 0001 00:00:00 +0000</pubDate>
+      <guid>https://yl4869.github.io/links/</guid>
+      <description>&lt;a target=&#34;_blank&#34; href=https://blog.allwens.work/ title=Hoar class=&#34;friendurl&#34;&gt;
+  &lt;div class=&#34;frienddiv&#34;&gt;
+    &lt;div class=&#34;frienddivleft&#34;&gt;
+      &lt;img class=&#34;myfriend&#34; src=https://cdn.jsdelivr.net/gh/amtoaer/blog.allwens.work/source/avatar.webp /&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;frienddivright&#34;&gt;
+      &lt;div class=&#34;friendname&#34;&gt;Hoar&lt;/div&gt;
+      &lt;div class=&#34;friendinfo&#34;&gt;今宵酒醒何处？杨柳岸，晓风残月。&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+
+
+&lt;a target=&#34;_blank&#34; href=https://blog.sehnsucht.top/ title=Sehnsucht class=&#34;friendurl&#34;&gt;
+  &lt;div class=&#34;frienddiv&#34;&gt;
+    &lt;div class=&#34;frienddivleft&#34;&gt;
+      &lt;img class=&#34;myfriend&#34; src=https://s2.loli.net/2022/11/21/I9QUtsXcZK6wgH4.png /&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;frienddivright&#34;&gt;
+      &lt;div class=&#34;friendname&#34;&gt;Sehnsucht&lt;/div&gt;
+      &lt;div class=&#34;friendinfo&#34;&gt;transient&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+
+
+&lt;a target=&#34;_blank&#34; href=https://www.zoet.site/ title=Zoet class=&#34;friendurl&#34;&gt;
+  &lt;div class=&#34;frienddiv&#34;&gt;
+    &lt;div class=&#34;frienddivleft&#34;&gt;
+      &lt;img class=&#34;myfriend&#34; src=https://www.zoet.site/avatar2.png /&gt;
+    &lt;/div&gt;
+    &lt;div class=&#34;frienddivright&#34;&gt;
+      &lt;div class=&#34;friendname&#34;&gt;Zoet&lt;/div&gt;
+      &lt;div class=&#34;friendinfo&#34;&gt;互联网苦b | 欢迎致电 ∠(｀ω´)&lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+&lt;/a&gt;
+
+
+&lt;h2 id=&#34;友链要求&#34;&gt;友链要求&lt;/h2&gt;
+&lt;ul&gt;
+&lt;li&gt;网站为个人博客&lt;/li&gt;
+&lt;li&gt;网站在持续运营&lt;/li&gt;
+&lt;li&gt;友链能被谷歌等搜索引擎收录&lt;/li&gt;
+&lt;li&gt;网站&lt;strong&gt;无广告&lt;/strong&gt;&lt;/li&gt;
+&lt;li&gt;网站&lt;strong&gt;无政治敏感话题&lt;/strong&gt;&lt;/li&gt;
+&lt;/ul&gt;
+&lt;h2 id=&#34;如何申请&#34;&gt;如何申请&lt;/h2&gt;
+&lt;ol&gt;
+&lt;li&gt;将本站链接添加到你的网站&lt;/li&gt;
+&lt;/ol&gt;
+&lt;blockquote&gt;
+&lt;p&gt;网站名称: FunForever&lt;br&gt;
+网站链接: &lt;a href=&#34;https://yl4869.github.io&#34;&gt;https://yl4869.github.io&lt;/a&gt;&lt;br&gt;
+网站标志: &lt;a href=&#34;http://yl4869.github.io/image/image.jpg&#34;&gt;http://yl4869.github.io/image/image.jpg&lt;/a&gt;&lt;br&gt;
+网站描述: 欲将心事付瑶琴。知音少，弦断有谁听。&lt;/p&gt;
+&lt;/blockquote&gt;
+&lt;ol start=&#34;2&#34;&gt;
+&lt;li&gt;向我发送邮件 &lt;a href=&#34;mailto://yunlanglang@outlook.com?subject=%E5%8F%8B%E9%93%BE%E6%B7%BB%E5%8A%A0&#34;&gt;yunlanglang@outlook.com&lt;/a&gt; ，主题为 &lt;em&gt;友链添加&lt;/em&gt; ，并附上你的&lt;strong&gt;网站名称&lt;/strong&gt;，&lt;strong&gt;网站链接&lt;/strong&gt;，&lt;strong&gt;网站标识&lt;/strong&gt;与&lt;strong&gt;网站描述&lt;/strong&gt;。&lt;/li&gt;
+&lt;/ol&gt;</description>
+    </item>
+  </channel>
+</rss>
